@@ -80,3 +80,34 @@ html, body {
   color: #222;
   border-color: #fff;
 }
+/* Narrow phones: the five buttons + pause/mute don't fit in one 390px row
+   (they forced the layout viewport out to 521px, zooming the whole page
+   down to ~75%). Let the clusters wrap and shrink the buttons so the bar
+   fits at device width with no zoom-out. */
+@media (max-width: 520px) {
+  #touch-controls {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  #touch-controls .cluster {
+    gap: 8px;
+  }
+  .tbtn {
+    box-sizing: border-box;
+    min-width: 64px;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .tbtn small {
+    font-size: 10px;
+  }
+  .tbtn.big {
+    min-width: 88px;
+    padding: 16px 14px;
+    font-size: 17px;
+  }
+  .tbtn.small {
+    padding: 8px 10px;
+    font-size: 13px;
+  }
+}
