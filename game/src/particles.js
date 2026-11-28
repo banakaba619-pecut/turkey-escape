@@ -64,9 +64,18 @@ export function createParticles() {
       const a = Math.max(0, p.life / p.maxLife);
       ctx.globalAlpha = a;
       if (p.shape === 'text') {
-        ctx.fillStyle = p.color;
+        // Dark pill behind the text: popups like "Pumpkin Patch +250"
+        // used to vanish against white clouds / bright sky.
         ctx.font = `bold ${p.size}px sans-serif`;
         ctx.textAlign = 'center';
+        const w = ctx.measureText(p.text).width;
+        const padX = 12;
+        const padY = 7;
+        ctx.fillStyle = 'rgba(0,0,0,0.55)';
+        ctx.beginPath();
+        ctx.roundRect(p.x - w / 2 - padX, p.y - p.size - padY, w + padX * 2, p.size + padY * 2, 10);
+        ctx.fill();
+        ctx.fillStyle = p.color;
         ctx.fillText(p.text, p.x, p.y);
       } else if (p.shape === 'feather') {
         ctx.fillStyle = p.color;

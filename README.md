@@ -6,6 +6,19 @@
 
 **Turkey Run** — a turkey escapes becoming Thanksgiving dinner. Run through the farmyard, the pumpkin patch and the kitchen, chased by the farmer, dodging ovens and carving knives, grabbing corn and power-ups: Golden Corn, Feather Shield, Gravy Slow-Mo, Pumpkin Pie, Corn Magnet and Chili Dash. Jump, slide, hide in the hay, and outrun the farmer to the forest gate.
 
+## Controls
+
+| Action | Keyboard | Touch |
+| --- | --- | --- |
+| Jump (twice = double jump) | ↑ / Space / click | JUMP button |
+| Slide | ↓ | SLIDE button |
+| Sprint (outrun the farmer) | → hold | SPRINT button, hold |
+| Hide in a haystack | H hold | HIDE button, hold |
+| Pause | P / Esc | ❚❚ button |
+| Mute | M | ♪ button |
+
+The run is 2,000 m across four stages — Farmyard, Pumpkin Patch, The Kitchen and the Forest Gate. Sprint to pull away from the farmer, ease off and he closes in; get hit and he gains ground fast. Corn builds your combo (up to ×5), and six power-ups drop along the way: Golden Corn, Feather Shield, Gravy Slow-Mo, Pumpkin Pie, Corn Magnet and Chili Dash.
+
 ## Run it
 
 ```sh

@@ -34,6 +34,7 @@ export function createGame(canvas, seed) {
     lives: RUN.lives,
     combo: 0,
     comboCount: 0,
+    bestCombo: 0,
     gap: FARMER.startGap,
     stageIdx: 0,
     stageName: STAGES[0].name,
@@ -48,10 +49,11 @@ export function createGame(canvas, seed) {
 
   let hazardTimer = 1.2;
   let cornTimer = 1.6;
-  let powerTimer = 7;
-  let hayTimer = 11;
+  let powerTimer = 3; // first power-up at ~3 s, not 7 s — the hook was too slow
+  let hayTimer = 7; // first haystack at ~7 s, not 11 s
   let lastStageIdx = 0;
   let cornered = false;
+  let shake = 0; // seconds of screen shake left after a hit
 
   function stage() {
     return world.stageAt(g.distance);
@@ -63,6 +65,7 @@ export function createGame(canvas, seed) {
     g.lives = RUN.lives;
     g.combo = 0;
     g.comboCount = 0;
+    g.bestCombo = 0;
     g.gap = FARMER.startGap;
     g.stageIdx = 0;
     g.stageName = STAGES[0].name;
@@ -73,8 +76,8 @@ export function createGame(canvas, seed) {
     g.time = 0;
     hazardTimer = 1.2;
     cornTimer = 1.6;
-    powerTimer = 7;
-    hayTimer = 11;
+    powerTimer = 3;
+    hayTimer = 7;
     lastStageIdx = 0;
     cornered = false;
     turkey.reset();
@@ -135,6 +138,7 @@ export function createGame(canvas, seed) {
     g.lives -= 1;
     g.combo = 0;
     g.comboCount = 0;
+    shake = 0.35; // the world jolts when the turkey gets hurt
     turkey.state.invincible = 1.4;
     turkey.stumble();
     farmer.gain(FARMER.stumbleGain);
@@ -149,6 +153,7 @@ export function createGame(canvas, seed) {
 
   function update(dt) {
     g.time += dt;
+    if (shake > 0) shake -= dt;
     const ts = timeScale();
     if (g.state === 'playing') {
       // Hiding: the world holds still while the farmer searches.
@@ -268,6 +273,7 @@ export function createGame(canvas, seed) {
           g.comboCount += 1;
           if (g.comboCount % RUN.comboStep === 0 && g.combo < RUN.comboMax) {
             g.combo += 1;
+            g.bestCombo = Math.max(g.bestCombo, g.combo);
             sfx.combo();
             particles.popup(tb.x + 40, tb.y - 16, `COMBO x${g.combo}`, '#ff9e5e');
           } else {
@@ -322,6 +328,12 @@ export function createGame(canvas, seed) {
   }
 
   function draw() {
+    // Screen shake applies to the world only — the HUD stays steady.
+    ctx.save();
+    if (shake > 0) {
+      const s = shake * 36;
+      ctx.translate((Math.random() - 0.5) * s, (Math.random() - 0.5) * s);
+    }
     world.draw(ctx, g.distance, g.time);
     obstacles.draw(ctx);
     pickups.drawCorn(ctx);
@@ -331,6 +343,7 @@ export function createGame(canvas, seed) {
       farmer.draw(ctx, turkey.state.x);
     }
     particles.draw(ctx);
+    ctx.restore();
     if (g.state === 'playing') {
       hud.drawPlay(ctx, {
         distance: g.distance,
@@ -346,9 +359,9 @@ export function createGame(canvas, seed) {
     } else if (g.state === 'title') {
       hud.drawTitle(ctx, g.best);
     } else if (g.state === 'caught') {
-      hud.drawCaught(ctx, { score: Math.round(g.score), distance: g.distance, best: g.best });
+      hud.drawCaught(ctx, { score: Math.round(g.score), distance: g.distance, best: g.best, bestCombo: g.bestCombo });
     } else if (g.state === 'escaped') {
-      hud.drawEscaped(ctx, { score: Math.round(g.score), distance: g.distance, best: g.best });
+      hud.drawEscaped(ctx, { score: Math.round(g.score), distance: g.distance, best: g.best, bestCombo: g.bestCombo });
     } else if (g.state === 'paused') {
       hud.drawPlay(ctx, {
         distance: g.distance,
@@ -399,6 +412,7 @@ export function createGame(canvas, seed) {
         g.score = p.score;
         g.lives = p.lives;
         g.combo = p.combo;
+        g.bestCombo = p.combo;
         farmer.state.gap = p.gap;
         g.gap = p.gap;
         turkey.state.y = GROUND_Y - 84 - 120;
@@ -417,6 +431,7 @@ export function createGame(canvas, seed) {
         g.score = p.score;
         g.lives = p.lives;
         g.combo = p.combo;
+        g.bestCombo = p.combo;
         farmer.state.gap = p.gap;
         g.gap = p.gap;
         g.effects.corn_gold = 6;
@@ -433,6 +448,7 @@ export function createGame(canvas, seed) {
         g.distance = p.distance;
         g.score = p.score;
         g.lives = p.lives;
+        g.bestCombo = p.bestCombo || 0;
         endRun(true);
       }
     },

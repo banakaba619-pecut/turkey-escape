@@ -53,8 +53,15 @@ export function createFarmer() {
       // The gap is a tug of war with the turkey's speed: sprinting pulls
       // away from the farmer, dawdling lets him close in.
       const speed = turkey.state.speed;
-      if (speed > 300) f.gap += FARMER.chaseLose * sdt;
+      // Narrowed dead zone (was >300 / <220): the default speed 254.5
+      // used to sit in the neutral zone, so passive play was safe.
+      // Now the farmer closes in unless the player sprints — but at
+      // half rate in the middle band (220–260), so a first-time player
+      // has ~18 s to learn the controls instead of ~9 s. Below 220
+      // (dawdling / mud) the full chaseGain still applies.
+      if (speed > 280) f.gap += FARMER.chaseLose * sdt;
       else if (speed < 220) f.gap -= FARMER.chaseGain * sdt;
+      else if (speed < 260) f.gap -= FARMER.chaseGain * 0.5 * sdt;
       if (turkey.state.stumbling > 0) f.gap -= FARMER.stumbleGain * sdt * 0.5;
       if (f.gap > FARMER.maxGap) f.gap = FARMER.maxGap;
       if (f.gap <= FARMER.catchGap) return 'caught';

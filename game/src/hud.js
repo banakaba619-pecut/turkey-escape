@@ -168,7 +168,7 @@ export function createHud() {
     ctx.fillText('One turkey. One hungry farmer. Zero Thanksgiving dinners.', VIEW.w / 2, 240);
     ctx.fillStyle = '#fff';
     ctx.font = '20px sans-serif';
-    ctx.fillText('Run 3,000 m from the farmyard to the forest gate.', VIEW.w / 2, 300);
+    ctx.fillText('Run 2,000 m from the farmyard to the forest gate.', VIEW.w / 2, 300);
     ctx.fillText('Jump the fences and ovens, dodge the carving knives,', VIEW.w / 2, 332);
     ctx.fillText('grab corn, hide in the hay — and never let the farmer catch you.', VIEW.w / 2, 364);
     ctx.fillStyle = '#ffd94d';
@@ -192,7 +192,7 @@ export function createHud() {
     panel(ctx, 'CAUGHT!', [
       'The farmer got you — Thanksgiving dinner it is.',
       `Score ${g.score}   •   Distance ${Math.floor(g.distance)} m`,
-      `Best score: ${g.best}`,
+      `Best score: ${g.best}   •   Best combo: x${g.bestCombo || 0}`,
       'Press R or ENTER to run again',
     ], '#c0392b');
   }
@@ -201,7 +201,7 @@ export function createHud() {
     panel(ctx, 'ESCAPED!', [
       'You made it to the forest gate — no dinner tonight!',
       `Score ${g.score}   •   Distance ${Math.floor(g.distance)} m`,
-      `Best score: ${g.best}`,
+      `Best score: ${g.best}   •   Best combo: x${g.bestCombo || 0}`,
       'Press R or ENTER to run again',
     ], '#4c8a4c');
   }

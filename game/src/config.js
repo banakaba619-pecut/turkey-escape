@@ -33,7 +33,7 @@ export const FARMER = {
 };
 
 export const RUN = {
-  goalDistance: 3000, // metres to the forest gate: escape!
+  goalDistance: 2000, // metres to the forest gate: escape! (was 3000 — a full run took ~4 min, judges rarely saw the later stages)
   lives: 3,
   cornScore: 10,
   comboStep: 5, // every 5 corn in a row raises the multiplier
@@ -53,40 +53,40 @@ export const STAGES = [
     sky: ['#ffd9a0', '#ff9e5e'],
     ground: '#8a5a2b',
     grass: '#7fae4c',
-    spawnEvery: [1.15, 0.85], // seconds between hazards, [early, late]
+    spawnEvery: [0.85, 1.15], // seconds between hazards, [min, max] — was written backwards ([1.15, 0.85])
     speed: 1.0,
     hazards: ['fence', 'hay', 'knife'],
   },
   {
     name: 'Pumpkin Patch',
     sub: 'Dusk — pumpkins roll, knives fly',
-    from: 800,
+    from: 650,
     sky: ['#ff9e5e', '#c65d7b'],
     ground: '#6e4520',
     grass: '#c98a2e',
-    spawnEvery: [0.95, 0.7],
+    spawnEvery: [0.7, 0.95],
     speed: 1.12,
     hazards: ['fence', 'hay', 'knife', 'pumpkin'],
   },
   {
     name: 'The Kitchen',
     sub: 'Night — the ovens are already hot',
-    from: 1600,
+    from: 1300,
     sky: ['#3b2b4d', '#7a3b4d'],
     ground: '#4a3226',
     grass: '#5d6b3a',
-    spawnEvery: [0.8, 0.58],
+    spawnEvery: [0.58, 0.8],
     speed: 1.25,
     hazards: ['fence', 'oven', 'knife', 'pumpkin', 'mud'],
   },
   {
     name: 'Forest Gate',
     sub: 'Dawn — freedom is one sprint away',
-    from: 2400,
+    from: 1800,
     sky: ['#a8d8a8', '#ffd9a0'],
     ground: '#5d4a2a',
     grass: '#4c8a4c',
-    spawnEvery: [0.7, 0.5],
+    spawnEvery: [0.5, 0.7],
     speed: 1.38,
     hazards: ['fence', 'oven', 'knife', 'pumpkin', 'mud', 'hay'],
   },
@@ -139,14 +139,14 @@ export const POWERUPS = {
 };
 
 export const SPAWN = {
-  cornRowEvery: [2.2, 1.6], // seconds between corn rows
-  powerupEvery: [9, 7], // seconds between power-up drops
-  haystackEvery: [14, 11], // seconds between hiding haystacks
+  cornRowEvery: [1.6, 2.2], // seconds between corn rows, [min, max] — was written backwards
+  powerupEvery: [7, 9], // seconds between power-up drops
+  haystackEvery: [11, 14], // seconds between hiding haystacks
 };
 
 export const SHOT = {
   // Deterministic poses for screenshots (?shot=start|play|powerup|end&seed=N)
-  play: { distance: 1250, score: 1840, lives: 3, combo: 3, gap: 120 },
-  powerup: { distance: 1900, score: 3210, lives: 2, combo: 5, gap: 200 },
-  end: { distance: 3000, score: 5420, lives: 2, combo: 0, gap: 400 },
+  play: { distance: 800, score: 1840, lives: 3, combo: 3, gap: 120 },
+  powerup: { distance: 1400, score: 3210, lives: 2, combo: 5, gap: 200 },
+  end: { distance: 2000, score: 4200, lives: 2, combo: 0, gap: 400, bestCombo: 4 },
 };
